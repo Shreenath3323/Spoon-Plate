@@ -1,25 +1,52 @@
-import logo from './logo.svg';
 import './App.css';
+import  Header  from './component/Header';
+import Login from './Pages/Login';
+import Menu from './Pages/Menu';
+import {BrowserRouter as Router,Routes ,Route , Link} from "react-router-dom";
+import {useState} from 'react';
+import MyCart from './Pages/MyCart';
+import About from './Pages/About';
+import Gallery from './Pages/Gallery';
 
-function App() {
+
+export default function App() {
+
+  const[cartItems,setCartItems]=useState([]);
+
+  const addToCart = (item) => {
+
+    
+
+    const exists = cartItems.some(cartItem => cartItem.name === item.name);
+  
+  if (!exists) {
+    setCartItems(prevItems => [...prevItems, { ...item, quantity: 1 }]);
+  }
+
+  
+  };
+
+ 
+
+
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <Router>
+      <Header/>
+      <Routes>
+        <Route exact path='/' element={<Login/>}/>
+        <Route exact path='/menu' element={<Menu addToCart={addToCart} />}/>
+        <Route exact path='/mycart' element={<MyCart cartItems={cartItems} setCartItems={setCartItems}/>}/>
+        <Route exact path='/about' element={<About/>}/>
+        <Route exact path='/gallery' element={<Gallery/>}/>
+       
+      </Routes>
+    </Router>
+      
+      
+    </>
   );
 }
 
-export default App;
